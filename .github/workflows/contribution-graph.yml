@@ -1,0 +1,47 @@
+name: Contribution graph
+
+on:
+  schedule:
+    - cron: "17 1 * * *" # every day, 06:47 IST
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".github/workflows/contribution-graph.yml"]
+
+permissions:
+  contents: write # push the images to the graph branch
+  actions: write # keep the schedule on
+
+concurrency: contribution-graph
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    defaults:
+      run:
+        shell: bash # stops on a failed gh call inside a pipe
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Draw the graph
+        run: |
+          gh api graphql -F query=@scripts/contributions.graphql -f login="$GITHUB_REPOSITORY_OWNER" \
+            | python3 scripts/contribution_graph.py "$RUNNER_TEMP/graph"
+
+      # One commit on its own branch, replaced each day, so main stays clean.
+      - name: Publish to the graph branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan graph
+          git rm -rqf .
+          cp "$RUNNER_TEMP"/graph/*.svg .
+          git add ./*.svg
+          git commit -qm "Update contribution graph"
+          git push -qf origin graph
+
+      # GitHub turns schedules off after 60 quiet days in a public repo.
+      - name: Keep the schedule on
+        run: gh workflow enable contribution-graph.yml --repo "$GITHUB_REPOSITORY"
