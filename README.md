@@ -12,6 +12,13 @@
 <img src="https://img.shields.io/badge/Contributions-Welcome-000000" alt="Contributions Welcome" />
 </p>
 
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mafex11/mafex11/graph/contributions-dark.svg">
+  <img src="https://raw.githubusercontent.com/mafex11/mafex11/graph/contributions-light.svg" alt="My GitHub contributions in the last year" width="100%"/>
+</picture>
+</div>
+
 ## Currently Building (Contributions open)
 **[MaxMi](https://github.com/mafex11/MaxMi)** – A native macOS menu bar app that passively builds an ambient memory of what you read, stores it locally with on-device vector search (GRDB + sqlite-vec, AES-256-GCM at rest), and exposes it to Claude over MCP.  
 
