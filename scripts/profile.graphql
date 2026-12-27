@@ -5,6 +5,10 @@ query ($login: String!) {
         totalContributions
         weeks { contributionDays { date weekday contributionCount } }
       }
+      commitContributionsByRepository(maxRepositories: 100) {
+        repository { isPrivate primaryLanguage { name color } }
+        contributions { totalCount }
+      }
     }
   }
 }

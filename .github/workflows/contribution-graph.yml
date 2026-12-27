@@ -1,4 +1,4 @@
-name: Contribution graph
+name: Profile cards
 
 on:
   schedule:
@@ -25,10 +25,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Draw the graph
+      - name: Draw the cards
         run: |
-          gh api graphql -F query=@scripts/contributions.graphql -f login="$GITHUB_REPOSITORY_OWNER" \
-            | python3 scripts/contribution_graph.py "$RUNNER_TEMP/graph"
+          gh api graphql -F query=@scripts/profile.graphql -f login="$GITHUB_REPOSITORY_OWNER" \
+            | python3 scripts/profile_cards.py "$RUNNER_TEMP/graph"
 
       # One commit on its own branch, replaced each day, so main stays clean.
       - name: Publish to the graph branch
@@ -39,7 +39,7 @@ jobs:
           git rm -rqf .
           cp "$RUNNER_TEMP"/graph/*.svg .
           git add ./*.svg
-          git commit -qm "Update contribution graph"
+          git commit -qm "Update profile cards"
           git push -qf origin graph
 
       # GitHub turns schedules off after 60 quiet days in a public repo.
